@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Hermes Agent Architecture">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- USER LAYER -->
+        <mxCell id="2" value="USER (Sajal Gupta)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- TELEGRAM PLATFORM -->
+        <mxCell id="3" value="Telegram Platform" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- HERMES GATEWAY -->
+        <mxCell id="4" value="Hermes Gateway&#xa;(Message Router)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- HERMES AGENT (CORE) -->
+        <mxCell id="5" value="Hermes Agent (Me)&#xa;AI Agent Runtime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="40" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- MEMORY LAYER -->
+        <mxCell id="6" value="Persistent Memory&#xa;(Cross-session)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- SKILLS LAYER -->
+        <mxCell id="7" value="Skills System&#xa;(144 skills loaded)&#xa;• lead-gen-pipeline&#xa;• hermes-agent&#xa;• browse, github, mlops...&#xa;• etc." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="140" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- TOOLS LAYER -->
+        <mxCell id="8" value="Tools &amp; Toolsets&#xa;• terminal (shell)&#xa;• file (read/write/patch)&#xa;• browser (Playwright)&#xa;• web_search&#xa;• vision_analyze&#xa;• delegate_task&#xa;• cronjob&#xa;• send_message&#xa;• execute_code&#xa;• and more..." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6d0b8;strokeColor=#8b6f47;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="140" width="180" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- VPS / SYSTEM -->
+        <mxCell id="9" value="VPS / System&#xa;• Ubuntu 26.04&#xa;• 3.7GB RAM + 4GB swap&#xa;• NVMe SSD&#xa;• 4 CPU cores&#xa;• GitHub connected&#xa;• Playwright Firefox&#xa;• Python ecosystem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- CRON JOBS -->
+        <mxCell id="10" value="Cron Jobs&#xa;(Scheduled Tasks)" style="shape=mxgraph.aws4.resourceIcon;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="960" y="300" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- PLATFORMS -->
+        <mxCell id="11" value="Connected Platforms&#xa;• Telegram ✅&#xa;• GitHub ✅&#xa;• Web (search/browse)&#xa;• Local filesystem" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6d0b8;strokeColor=#8b6f47;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="720" y="480" width="260" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: USER -> TELEGRAM -->
+        <mxCell id="e1" value="sends message" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: TELEGRAM -> GATEWAY -->
+        <mxCell id="e2" value="routes" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="3" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: GATEWAY -> AGENT -->
+        <mxCell id="e3" value="dispatches" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> MEMORY -->
+        <mxCell id="e4" value="reads/writes" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> SKILLS -->
+        <mxCell id="e5" value="loads" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> TOOLS -->
+        <mxCell id="e6" value="invokes" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> VPS -->
+        <mxCell id="e7" value="runs on" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> CRON -->
+        <mxCell id="e8" value="schedules" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW: AGENT -> PLATFORMS -->
+        <mxCell id="e9" value="connects to" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
